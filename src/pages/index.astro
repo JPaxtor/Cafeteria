@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/astro/Header.astro";
+import Hero from "../components/react/Hero"; // Importamos el componente React
+
+const pageTitle = "Inicio";
+const pageDescription =
+  "Café de Reyes: El mejor café y repostería artesanal en un ambiente acogedor.";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <Header slot="header" />
+
+  <Hero client:load />
+
+  <section class="max-w-7xl mx-auto px-4 py-16 text-center">
+    <h2 class="text-4xl font-extrabold text-secondary mb-4">
+      La Experiencia "De Reyes"
+    </h2>
+    <p class="text-lg text-gray-500 max-w-3xl mx-auto">
+      (Próximamente: Testimonios y reseñas destacadas de nuestros clientes.)
+    </p>
+  </section>
+
+  <footer
+    slot="footer"
+    class="bg-coffee-dark text-white p-6 text-center mt-auto"
+  >
+    <p>
+      &copy; {new Date().getFullYear()} Café de Reyes. Todos los derechos reservados.
+    </p>
+  </footer>
+</BaseLayout>

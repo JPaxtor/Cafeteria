@@ -1,0 +1,20 @@
+@keyframes scroll-left {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Clase que aplicaremos al contenedor interior */
+.marquee-content {
+  animation: scroll-left 20s linear infinite;
+
+  width: 200%;
+
+  display: flex;
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}

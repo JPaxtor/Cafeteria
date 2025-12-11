@@ -1,0 +1,33 @@
+@import "./carousel-marquee.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* -------------------------------------------------------------------------- */
+/* Variables Globales de Color (Café de Reyes)                                */
+/* -------------------------------------------------------------------------- */
+:root {
+  /* Colores principales */
+  --clr-white: 255 255 255; /* Blanco Puro */
+  --clr-black: 0 0 0; /* Negro Puro */
+
+  /* Colores de la marca */
+  --clr-background: 247 247 247; /* Beige/Blanco Roto (Fondo muy claro) */
+  --clr-text-dark: 20 20 20; /* Negro Oscuro (para texto) */
+  --clr-coffee: 160 122 101; /* El color Café/Marrón de acento de tu logo (#A07A65) */
+  --clr-coffee-light: 204 180 168; /* Una variante más clara del café */
+  --clr-coffee-dark: 96 73 60; /* Una variante más oscura del café */
+
+  /* Mapeo para Tailwind (usamos números RGB para compatibilidad) */
+  --color-primary: var(--clr-coffee);
+  --color-secondary: var(--clr-coffee-dark);
+  --color-text: var(--clr-text-dark);
+  --color-bg: var(--clr-background);
+}
+
+/* Estilos de la página */
+body {
+  background-color: rgb(var(--color-bg));
+  color: rgb(var(--color-text));
+  font-family: sans-serif; /* Esto se puede cambiar por una fuente de marca */
+}
