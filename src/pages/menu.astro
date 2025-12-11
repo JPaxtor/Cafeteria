@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/astro/Header.astro";
+import InteractiveMenu from "../components/react/InteractiveMenu";
+
+const pageTitle = "Nuestro Menú Completo";
+const pageDescription =
+  "Explora todas las opciones de café, repostería y comida de Café de Reyes.";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <Header slot="header" />
+
+  <InteractiveMenu client:load />
+
+  <footer slot="footer" class="bg-coffee-dark text-white p-6 text-center">
+    <p>
+      &copy; {new Date().getFullYear()} Café de Reyes. Todos los derechos reservados.
+    </p>
+  </footer>
+</BaseLayout>

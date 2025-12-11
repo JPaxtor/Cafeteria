@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/astro/Header.astro";
+import { galleryPhotos } from "../data/gallery";
+
+const pageTitle = "Galería de Fotos";
+const pageDescription = "Mira el ambiente y los productos de Café de Reyes.";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <Header slot="header" />
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <header class="text-center mb-16">
+      <h1 class="text-5xl font-extrabold text-text-base mb-2">
+        Momentos de Reyes
+      </h1>
+      <p class="text-xl text-gray-500">
+        Explora la belleza de nuestro ambiente y la calidad de nuestros
+        productos.
+      </p>
+    </header>
+
+    {/* Contenedor de la Galería con diseño de Columnas (Masonry-like) */}
+    <div class="columns-1 sm:columns-2 lg:columns-3 gap-6">
+      {
+        galleryPhotos.map((photo) => (
+          <div
+            class:list={[
+              "mb-6 break-inside-avoid-column rounded-xl overflow-hidden shadow-xl border-4 border-white transform transition duration-500 hover:scale-[1.02]",
+              // Puedes ajustar el padding o el tamaño mínimo si las imágenes son muy inconsistentes
+              // "p-2 bg-gray-100" // Descomentar para ver el fondo de cada contenedor
+            ]}
+          >
+            {/* El div interno con la clase 'absolute' y 'inset-0' se usa para centrar el texto si no hay imagen */}
+            {/* Para las imágenes reales, simplemente usarías <img src={photo.src} ... /> */}
+            <div class="relative w-full pb-[100%]">
+              {" "}
+              {/* Placeholder para mantener el ratio */}
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 w-full h-full bg-coffee-light/50 flex items-center justify-center text-center text-coffee-dark font-medium opacity-0 hover:opacity-100 transition duration-300">
+                {photo.alt}
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <footer
+    slot="footer"
+    class="bg-coffee-dark text-white p-6 text-center mt-auto"
+  >
+    <p>
+      © {new Date().getFullYear()} Café de Reyes. Todos los derechos reservados.
+    </p>
+  </footer>
+</BaseLayout>

@@ -13,7 +13,7 @@ const Carousel = () => {
       </h2>
 
       <div className="w-full">
-        <div className="marquee-content flex space-x-10 p-4 whitespace-nowrap">
+        <div className="marquee-content flex space-x-10 p-4 ">
           {infiniteOffers.map((offer, index) => (
             <div key={`${offer.id}-${index}`} className="flex-shrink-0 w-80">
               <OfferCard offer={offer} />

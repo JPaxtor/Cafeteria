@@ -13,6 +13,8 @@ export default {
         "coffee-dark": "rgb(var(--clr-coffee-dark) / <alpha-value>)",
         "bg-base": "rgb(var(--color-bg) / <alpha-value>)",
         "text-base": "rgb(var(--color-text) / <alpha-value>)",
+        "sidebar-dark": "rgb(var(--clr-sidebar-dark) / <alpha-value>)",
+        "sidebar-text": "rgb(var(--clr-sidebar-text) / <alpha-value>)",
       },
     },
   },

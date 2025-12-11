@@ -23,6 +23,14 @@
   --color-secondary: var(--clr-coffee-dark);
   --color-text: var(--clr-text-dark);
   --color-bg: var(--clr-background);
+
+  /* NUEVO: Color para la barra lateral (gris oscuro casi negro) */
+  --clr-sidebar-dark: 30 30 30;
+  --clr-sidebar-text: 240 240 240;
+
+  /* ... Mapeo existente ... */
+  --color-text: var(--clr-text-dark);
+  --color-bg: var(--clr-background);
 }
 
 /* Estilos de la página */
